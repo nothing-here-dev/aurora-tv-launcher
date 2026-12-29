@@ -404,6 +404,7 @@ private fun AppTile(
     val shape = RoundedCornerShape(if (featured) 20.dp else 17.dp)
     Column(
         modifier
+            .aspectRatio(if (featured) 1.55f else if (poster) 0.78f else 1.52f)
             .scale(scale)
             .zIndex(if (focused) 1f else 0f)
             .onFocusChanged {
@@ -449,7 +450,6 @@ private fun AppTile(
             overflow = TextOverflow.Ellipsis,
         )
     }
-        .then(Modifier.aspectRatio(if (featured) 1.55f else if (poster) 0.78f else 1.52f))
 }
 
 @Composable
