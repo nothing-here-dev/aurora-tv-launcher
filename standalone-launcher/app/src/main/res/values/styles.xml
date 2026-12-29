@@ -21,7 +21,5 @@
         <item name="android:textSize">13sp</item>
     </style>
 
-    <style name="NavTabActive" parent="NavTab">
-        <item name="android:selected">true</item>
-    </style>
+    <style name="NavTabActive" parent="NavTab" />
 </resources>
