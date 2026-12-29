@@ -70,24 +70,24 @@ class MainActivity : AppCompatActivity() {
             updateClockAndGreeting()
             clockHandler.postDelayed(this, CLOCK_UPDATE_MS)
         }
+    }
 
-        private fun requestMediaPermissions(): Boolean {
-            val requiredPermissions = when {
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> arrayOf(
-                    Manifest.permission.READ_MEDIA_IMAGES,
-                    Manifest.permission.READ_MEDIA_VIDEO
-                )
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ->
-                    arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
-                else -> emptyArray()
-            }
-            val missing = requiredPermissions.filter {
-                checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
-            }
-            if (missing.isEmpty()) return true
-            requestPermissions(missing.toTypedArray(), MEDIA_PERMISSION_REQUEST)
-            return false
+    private fun requestMediaPermissions(): Boolean {
+        val requiredPermissions = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> arrayOf(
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_MEDIA_VIDEO
+            )
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ->
+                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+            else -> emptyArray()
         }
+        val missing = requiredPermissions.filter {
+            checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (missing.isEmpty()) return true
+        requestPermissions(missing.toTypedArray(), MEDIA_PERMISSION_REQUEST)
+        return false
     }
 
     private val enterAmbientRunnable = Runnable {
