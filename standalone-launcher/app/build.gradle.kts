@@ -9,8 +9,8 @@ android {
 
     defaultConfig {
         applicationId = "com.aurora.launcher"
-        minSdk = 26
-        targetSdk = 35
+        minSdk = 21
+        targetSdk = 29
         versionCode = 1
         versionName = "1.0"
     }

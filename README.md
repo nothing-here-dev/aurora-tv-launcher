@@ -31,6 +31,16 @@ export KEY_PASSWORD='your-key-password'
 
 Without those values, the release variant is intentionally unsigned. Use the CI debug APK or configure signing before distributing a release build.
 
+## Standalone Google TV-style launcher
+
+The `standalone-launcher` directory contains the separate `com.aurora.launcher` app. Build it with:
+
+```sh
+./gradlew -p standalone-launcher assembleDebug
+```
+
+Its debug APK is `standalone-launcher/app/build/outputs/apk/debug/app-debug.apk`; CI publishes it as the `aurora-launcher-debug-apk` artifact. After installing, choose Aurora from Android's Home app settings to make it the default launcher. Media access is used for the optional `/sdcard/Download/aurora_bg.mp4` wallpaper and `/sdcard/Download/aurora_icons/<package>.png` app icons. If no video is available, the launcher uses its dark background.
+
 ## GitHub Actions APKs
 
 `.github/workflows/build-apk.yml` runs on pushes and manual dispatch. It uploads a downloadable Actions artifact named `aurora-tv-apk`:
@@ -38,6 +48,8 @@ Without those values, the release variant is intentionally unsigned. Use the CI 
 - If all signing secrets are present, it builds and uploads `app-release.apk`.
 - Otherwise, it builds and uploads `app-debug.apk`.
 - A pushed version tag (for example `v1.0.0`) creates a GitHub Release with the signed release APK when signing secrets are configured.
+
+The same workflow also builds and uploads the standalone launcher's `app-debug.apk` separately as `aurora-launcher-debug-apk`.
 
 For CI release signing, create a release keystore, then add these repository **Actions secrets** under **Settings → Secrets and variables → Actions**:
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="app_card_width">156dp</dimen>
+    <dimen name="app_card_wide_width">204dp</dimen>
+</resources>
